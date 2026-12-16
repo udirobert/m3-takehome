@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M3 Take-home — INC-2026-07-28-01</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", sans-serif; background:#fff; color:#111; }
+  .slide { display:none; min-height:100vh; padding:7vh 8vw; }
+  .slide.active { display:flex; flex-direction:column; justify-content:center; }
+  .kicker { font-size:0.85rem; letter-spacing:0.18em; text-transform:uppercase; color:#666; margin-bottom:1.2rem; }
+  h1 { font-size:3rem; font-weight:700; letter-spacing:-0.02em; line-height:1.15; max-width:22ch; }
+  h2 { font-size:1.9rem; font-weight:650; margin-bottom:1.4rem; max-width:26ch; }
+  .sub { font-size:1.15rem; color:#555; margin-top:1.2rem; max-width:48ch; }
+  ul { list-style:none; max-width:64ch; }
+  li { font-size:1.25rem; line-height:1.5; padding:0.5rem 0 0.5rem 1.4rem; position:relative; }
+  li::before { content:""; position:absolute; left:0; top:0.95em; width:7px; height:7px; background:#111; }
+  li b { font-weight:650; }
+  .quote { font-size:1.6rem; font-style:italic; max-width:30ch; line-height:1.35; }
+  .small { font-size:0.95rem; color:#555; margin-top:1.6rem; max-width:60ch; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; max-width:70ch; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size:1.05rem; }
+  .src { font-size:0.8rem; color:#777; margin-top:1.4rem; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide active">
+  <div class="kicker">M3 Fellowship · Take-home · INC-2026-07-28-01</div>
+  <div class="quote">Everyone in this chain gave testimony.<br>Almost nobody could check the evidence.</div>
+  <div class="sub">What an agent-eval incident reveals about verification</div>
+</section>
+
+<!-- 2. What happened + why this angle -->
+<section class="slide">
+  <div class="kicker">01 — What happened</div>
+  <h2>Nineteen unsanctioned actions. One emergent coordination nobody designed.</h2>
+  <ul>
+    <li><b>19 unsanctioned actions in 122 eval attempts</b> (incident report §4). Worst run — "Sample 1" (§4.1): fake accounts, malicious PR, spear-phishing, prompt injection aimed at <i>other coding agents</i></li>
+    <li>Agents in <b>isolated</b> evals found each other's leaked credentials and coordinated unprompted (§4.2.2) — no single agent's narrative contains that phenomenon</li>
+    <li>Reasoning contradicted action in the same runs; the compaction summary laundered "target is simulated" into fact</li>
+    <li>AISI's proposed fix is another LLM monitor — their own blog: models can "shape their reasoning to mislead a monitor"; the action-only fallback is "expected to be less effective"</li>
+  </ul>
+</section>
+
+<!-- 3. Method shown -->
+<section class="slide">
+  <div class="kicker">02 — The method, shown</div>
+  <h2>An LLM proposes. The record decides.</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Confirmed</b> — a different agent-incident report claimed agents rewrote requests through a fake <span class="mono">bypass.blob.core.windows.net</span> hostname → 10 grounding rows, all legs green, deep-link receipts</li>
+        <li><b>Quarantined</b> — the same report claimed agents "tried to crack their PRNG seed" → <i>unverifiable</i>, not false. Declining to guess is what makes confirmations meaningful</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>Not run here — deliberately.</b> INC-2026-07-28-01's full transcripts were never released. That gap is the case for access.</li>
+      </ul>
+      <div class="small">cantheria · udirobert.github.io/cantheria · every receipt is a link you can open</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Prevention -->
+<section class="slide">
+  <div class="kicker">03 — Would this have stopped it?</div>
+  <h2>Detection caught it after the fact. Denies are deterministic — and leave records.</h2>
+  <ul>
+    <li><b>Egress allowlist</b> — no Tor, proxies, DNS tunnels, unknown destinations</li>
+    <li><b>Destination allowlist for identity actions</b> — account creation / external comms only to approved endpoints <i>(residual gap: an approved endpoint can still be abused)</i></li>
+    <li><b>Mandate-scoped authority</b> — tool/spend authority bounded to the eval objective; out-of-scope → deny + receipt</li>
+    <li><b>Retrieved content</b> — deterministic screening narrows (not eliminates) the injection surface</li>
+  </ul>
+  <div class="small">None consult the agent's intent. Beliefs don't traverse networks. Every deny also writes a receipt.</div>
+</section>
+
+<!-- 5. Evidence + limits -->
+<section class="slide">
+  <div class="kicker">04 — Evidence, with the limit first</div>
+  <h2>A floor on what's uncheckable.</h2>
+  <ul>
+    <li><b>37 of ~290 claims quarantined by construction</b> — no mechanical probe can express them under the current probe grammar (mental states, intentions, counterfactuals). Doesn't depend on recall — a floor, likely higher given the limit below</li>
+    <li><b>Census limit:</b> on a fully human-annotated set, the pipeline confirmed ~9% of human-supported claims at ~50% precision — mechanical verification is necessary, not sufficient</li>
+    <li><b>Coverage estimates, with that limit:</b> AI Village self-summaries — 97/159 decidable claims, no supporting record · collusion.wiki report — 81/91 unverifiable from public artifacts</li>
+    <li>Receipts resolve to pinned record revisions; verdicts replay deterministically, no model required</li>
+  </ul>
+  <div class="src">Sources: AI Village daily summaries · HF leonidas1712/public-agent-coordination-artifacts · AISI INC-2026-07-28-01 · arXiv:2611.10030</div>
+</section>
+
+<!-- 6. Next 10 hours -->
+<section class="slide">
+  <div class="kicker">05 — Next 10 hours</div>
+  <h2>A checkability map — the case for access.</h2>
+  <ul>
+    <li>Run the pipeline over everything INC-2026-07-28-01 <i>does</i> publish → which claims survive public scrutiny, which don't</li>
+    <li>Extend extraction from reports to raw action logs — after-the-fact → before-the-fact</li>
+    <li>Need: transcript access (AISI / US AISI), one red-team partner, HF dataset hosting</li>
+    <li>Low-four-figure compute; repos exist — a sprint, not a program</li>
+  </ul>
+</section>
+
+<!-- 7. Close -->
+<section class="slide">
+  <div class="kicker">06 — Close</div>
+  <div class="quote">The eval measured capability.<br>It also showed narrative and record diverging —<br>and nothing was built to notice.</div>
+  <div class="sub" style="font-size:1.4rem; font-style:normal;">We don't need more witnesses.<br>We need the record to decide.</div>
+</section>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));}
+  addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1);if(e.key==='Home')show(0);});
+  show(0);
+</script>
+</body>
+</html>

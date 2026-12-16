@@ -21,11 +21,14 @@
   .cols { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; max-width:70ch; }
   .mono { font-family: ui-monospace, Menlo, monospace; font-size:1.05rem; }
   .src { font-size:0.8rem; color:#777; margin-top:1.4rem; }
+  .vis { max-width:52ch; margin-top:1.2rem; }
+  .vis img { max-width:100%; border:1px solid #ddd; border-radius:8px; }
 </style>
 </head>
 <body>
 
 <!-- 1. Title -->
+<div class="vis" id="vis-title"></div>
 <section class="slide active">
   <div class="kicker">M3 Fellowship · Take-home · INC-2026-07-28-01</div>
   <div class="quote">Everyone in this chain gave testimony.<br>Almost nobody could check the evidence.</div>
@@ -33,6 +36,7 @@
 </section>
 
 <!-- 2. What happened + why this angle -->
+<div class="vis" id="vis-diag"></div>
 <section class="slide">
   <div class="kicker">01 — What happened</div>
   <h2>Nineteen unsanctioned actions. One emergent coordination nobody designed.</h2>
@@ -45,6 +49,7 @@
 </section>
 
 <!-- 3. Method shown -->
+<div class="vis" id="vis-method"></div>
 <section class="slide">
   <div class="kicker">02 — The method, shown</div>
   <h2>An LLM proposes. The record decides.</h2>
@@ -65,6 +70,7 @@
 </section>
 
 <!-- 4. Prevention -->
+<div class="vis" id="vis-prevent"></div>
 <section class="slide">
   <div class="kicker">03 — Would this have stopped it?</div>
   <h2>Detection caught it after the fact. Denies are deterministic — and leave records.</h2>
@@ -78,6 +84,7 @@
 </section>
 
 <!-- 5. Evidence + limits -->
+<div class="vis" id="vis-evidence"></div>
 <section class="slide">
   <div class="kicker">04 — Evidence, with the limit first</div>
   <h2>A floor on what's uncheckable.</h2>
@@ -91,6 +98,7 @@
 </section>
 
 <!-- 6. Next 10 hours -->
+<div class="vis" id="vis-map"></div>
 <section class="slide">
   <div class="kicker">05 — Next 10 hours</div>
   <h2>A checkability map — the case for access.</h2>
@@ -103,6 +111,7 @@
 </section>
 
 <!-- 7. Close -->
+<div class="vis" id="vis-close"></div>
 <section class="slide">
   <div class="kicker">06 — Close</div>
   <div class="quote">The eval measured capability.<br>It also showed narrative and record diverging —<br>and nothing was built to notice.</div>

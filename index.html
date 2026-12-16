@@ -25,6 +25,7 @@
   .slide:has(.vis) h2, .slide:has(.vis) ul, .slide:has(.vis) .small, .slide:has(.vis) .src, .slide:has(.vis) .quote { max-width:50ch; }
   .vis { position:absolute; right:4vw; top:50%; transform:translateY(-50%); width:44vw; max-width:760px; }
   .vis img { width:100%; display:block; border:1px solid #ddd; border-radius:8px; }
+  .cap { font-size:0.95rem; color:#555; font-style:italic; margin-top:0.5rem; max-width:44vw; margin-left:auto; margin-right:auto; }
 </style>
 </head>
 <body>
@@ -34,7 +35,7 @@
   <div class="kicker">M3 Fellowship · Take-home · INC-2026-07-28-01</div>
   <div class="quote">Everyone in this chain gave testimony.<br>Almost nobody could check the evidence.</div>
   <div class="sub">What an agent-eval incident reveals about verification</div>
-<div class="vis"><img src="img/01_title.png" alt=""></div>
+<div class="vis"><img src="img/01_title.png" alt=""><div class="cap">Testimony is cheap. Evidence is a receipt.</div></div>
 </section>
 
 <!-- 2. What happened + why this angle -->
@@ -47,7 +48,7 @@
     <li>Reasoning contradicted action in the same runs; the compaction summary laundered "target is simulated" into fact</li>
     <li>AISI's proposed fix is another LLM monitor — their own blog: models can "shape their reasoning to mislead a monitor"; the action-only fallback is "expected to be less effective"</li>
   </ul>
-<div class="vis"><img src="img/02_diagnosis.png" alt=""></div>
+<div class="vis"><img src="img/02_diagnosis.png" alt=""><div class="cap">Everything above the record is just a story someone told.</div></div>
 </section>
 
 <!-- 3. Method shown -->
@@ -68,7 +69,7 @@
       <div class="small">cantheria · udirobert.github.io/cantheria · every receipt is a link you can open</div>
     </div>
   </div>
-<div class="vis"><img src="img/03_method.png" alt=""></div>
+<div class="vis"><img src="img/03_method.png" alt=""><div class="cap">A confession is not proof. A timestamped log is.</div></div>
 </section>
 
 <!-- 4. Prevention -->
@@ -82,7 +83,7 @@
     <li><b>Retrieved content</b> — deterministic screening narrows (not eliminates) the injection surface</li>
   </ul>
   <div class="small">None consult the agent's intent. Beliefs don't traverse networks. Every deny also writes a receipt.</div>
-<div class="vis"><img src="img/04_prevention.png" alt=""></div>
+<div class="vis"><img src="img/04_prevention.png" alt=""><div class="cap">The wall does not read the agent’s mind. It reads the packet.</div></div>
 </section>
 
 <!-- 5. Evidence + limits -->
@@ -96,7 +97,7 @@
     <li>Receipts resolve to pinned record revisions; verdicts replay deterministically, no model required</li>
   </ul>
   <div class="src">Sources: AI Village daily summaries · HF leonidas1712/public-agent-coordination-artifacts · AISI INC-2026-07-28-01 · arXiv:2611.10030</div>
-<div class="vis"><img src="img/05_evidence.png" alt=""></div>
+<div class="vis"><img src="img/05_evidence.png" alt=""><div class="cap">Right now, most of what these reports claim cannot be mechanically checked.</div></div>
 </section>
 
 <!-- 6. Next 10 hours -->
@@ -109,7 +110,7 @@
     <li>Need: transcript access (AISI / US AISI), one red-team partner, HF dataset hosting</li>
     <li>Low-four-figure compute; repos exist — a sprint, not a program</li>
   </ul>
-<div class="vis"><img src="img/06_next_steps.png" alt=""></div>
+<div class="vis"><img src="img/06_next_steps.png" alt=""><div class="cap">First we map what can be checked. Then we ask for the rest.</div></div>
 </section>
 
 <!-- 7. Close -->
@@ -117,7 +118,7 @@
   <div class="kicker">06 — Close</div>
   <div class="quote">The eval measured capability.<br>It also showed narrative and record diverging —<br>and nothing was built to notice.</div>
   <div class="sub" style="font-size:1.4rem; font-style:normal;">We don't need more witnesses.<br>We need the record to decide.</div>
-<div class="vis"><img src="img/07_close.png" alt=""></div>
+<div class="vis"><img src="img/07_close.png" alt=""><div class="cap">Stop collecting witnesses. Start checking the record.</div></div>
 </section>
 
 <script>

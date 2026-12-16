@@ -18,7 +18,7 @@
   li b { font-weight:650; }
   .quote { font-size:1.6rem; font-style:italic; max-width:30ch; line-height:1.35; }
   .small { font-size:0.95rem; color:#555; margin-top:1.6rem; max-width:60ch; }
-  .cols { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; max-width:70ch; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; max-width:56ch; }
   .mono { font-family: ui-monospace, Menlo, monospace; font-size:1.05rem; }
   .src { font-size:0.8rem; color:#777; margin-top:1.4rem; }
   .slide { position:relative; }
@@ -26,9 +26,10 @@
   .vis { position:absolute; right:4vw; top:50%; transform:translateY(-50%); width:44vw; max-width:760px; }
   .vis img { width:100%; display:block; border:1px solid #ddd; border-radius:8px; }
   .cap { font-size:0.95rem; color:#555; font-style:italic; margin-top:0.5rem; max-width:44vw; margin-left:auto; margin-right:auto; }
-</style>
+.counter { position:fixed; bottom:1.4rem; right:1.6rem; font-size:0.85rem; color:#999; font-variant-numeric:tabular-nums; }</style>
 </head>
 <body>
+<div class="counter" id="counter"></div>
 
 <!-- 1. Title -->
 <section class="slide active">
@@ -123,7 +124,7 @@
 
 <script>
   const slides=[...document.querySelectorAll('.slide')];let i=0;
-  function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));}
+  function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;}
   addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1);if(e.key==='Home')show(0);});
   show(0);
 </script>

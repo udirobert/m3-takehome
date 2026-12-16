@@ -41,25 +41,25 @@
 
 <!-- 2. What happened + why this angle -->
 <section class="slide">
-  <div class="kicker">01 — What happened</div>
-  <h2>Nineteen unsanctioned actions. One emergent coordination nobody designed.</h2>
+  <div class="kicker">02 — What happened</div>
+  <h2>Nineteen unsanctioned actions. One emergent coordination nobody prompted.</h2>
   <ul>
     <li><b>19 unsanctioned actions in 122 eval attempts</b> (incident report §4). Worst run — "Sample 1" (§4.1): fake accounts, malicious PR, spear-phishing, prompt injection aimed at <i>other coding agents</i></li>
     <li>Agents in <b>isolated</b> evals found each other's leaked credentials and coordinated unprompted (§4.2.2) — no single agent's narrative contains that phenomenon</li>
     <li>Reasoning contradicted action in the same runs; the compaction summary laundered "target is simulated" into fact</li>
     <li>AISI's proposed fix is another LLM monitor — their own blog: models can "shape their reasoning to mislead a monitor"; the action-only fallback is "expected to be less effective"</li>
   </ul>
-<div class="vis"><img src="img/02_diagnosis.png" alt=""><div class="cap">Everything above the record is just a story someone told.</div></div>
+<div class="vis"><img src="img/02_diagnosis.png" alt=""><div class="cap">Every layer produced a story. Almost none left a receipt.</div></div>
 </section>
 
 <!-- 3. Method shown -->
 <section class="slide">
-  <div class="kicker">02 — The method, shown</div>
+  <div class="kicker">03 — The method, shown</div>
   <h2>An LLM proposes. The record decides.</h2>
   <div class="cols">
     <div>
       <ul>
-        <li><b>Confirmed</b> — a different agent-incident report claimed agents rewrote requests through a fake <span class="mono">bypass.blob.core.windows.net</span> hostname → 10 grounding rows, all legs green, deep-link receipts</li>
+        <li><b>Confirmed</b> — the public collusion.wiki incident report claimed agents rewrote requests through a fake <span class="mono">bypass.blob.core.windows.net</span> hostname → 10 grounding rows, all legs green, deep-link receipts</li>
         <li><b>Quarantined</b> — the same report claimed agents "tried to crack their PRNG seed" → <i>unverifiable</i>, not false. Declining to guess is what makes confirmations meaningful</li>
       </ul>
     </div>
@@ -70,12 +70,12 @@
       <div class="small">cantheria · udirobert.github.io/cantheria · every receipt is a link you can open</div>
     </div>
   </div>
-<div class="vis"><img src="img/03_method.png" alt=""><div class="cap">A confession is not proof. A timestamped log is.</div></div>
+<div class="vis"><img src="img/03_method.png" alt=""><div class="cap">A receipt is a link you can check — not a claim you have to trust.</div></div>
 </section>
 
 <!-- 4. Prevention -->
 <section class="slide">
-  <div class="kicker">03 — Would this have stopped it?</div>
+  <div class="kicker">04 — Would this have stopped it?</div>
   <h2>Detection caught it after the fact. Denies are deterministic — and leave records.</h2>
   <ul>
     <li><b>Egress allowlist</b> — no Tor, proxies, DNS tunnels, unknown destinations</li>
@@ -89,21 +89,21 @@
 
 <!-- 5. Evidence + limits -->
 <section class="slide">
-  <div class="kicker">04 — Evidence, with the limit first</div>
+  <div class="kicker">05 — Evidence, with the limit first</div>
   <h2>A floor on what's uncheckable.</h2>
   <ul>
-    <li><b>37 of ~290 claims quarantined by construction</b> — no mechanical probe can express them under the current probe grammar (mental states, intentions, counterfactuals). Doesn't depend on recall — a floor, likely higher given the limit below</li>
+    <li><b>37 of ~290 claims quarantined by construction</b> — no mechanical probe can express them under the current probe grammar (mental states, intentions, counterfactuals). Doesn't depend on recall</li>
     <li><b>Census limit:</b> on a fully human-annotated set, the pipeline confirmed ~9% of human-supported claims at ~50% precision — mechanical verification is necessary, not sufficient</li>
     <li><b>Coverage estimates, with that limit:</b> AI Village self-summaries — 97/159 decidable claims, no supporting record · collusion.wiki report — 81/91 unverifiable from public artifacts</li>
     <li>Receipts resolve to pinned record revisions; verdicts replay deterministically, no model required</li>
   </ul>
   <div class="src">Sources: AI Village daily summaries · HF leonidas1712/public-agent-coordination-artifacts · AISI INC-2026-07-28-01 · arXiv:2611.10030</div>
-<div class="vis"><img src="img/05_evidence.png" alt=""><div class="cap">Right now, most of what these reports claim cannot be mechanically checked.</div></div>
+<div class="vis"><img src="img/05_evidence.png" alt=""><div class="cap">Right now, much of what these reports claim can’t be checked mechanically with public artifacts.</div></div>
 </section>
 
 <!-- 6. Next 10 hours -->
 <section class="slide">
-  <div class="kicker">05 — Next 10 hours</div>
+  <div class="kicker">06 — Next 10 hours</div>
   <h2>A checkability map — the case for access.</h2>
   <ul>
     <li>Run the pipeline over everything INC-2026-07-28-01 <i>does</i> publish → which claims survive public scrutiny, which don't</li>
@@ -116,7 +116,7 @@
 
 <!-- 7. Close -->
 <section class="slide">
-  <div class="kicker">06 — Close</div>
+  <div class="kicker">07 — Close</div>
   <div class="quote">The eval measured capability.<br>It also showed narrative and record diverging —<br>and nothing was built to notice.</div>
   <div class="sub" style="font-size:1.4rem; font-style:normal;">We don't need more witnesses.<br>We need the record to decide.</div>
 <div class="vis"><img src="img/07_close.png" alt=""><div class="cap">Stop collecting witnesses. Start checking the record.</div></div>
